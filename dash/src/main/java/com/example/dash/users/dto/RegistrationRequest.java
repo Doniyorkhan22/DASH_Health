@@ -1,0 +1,33 @@
+package com.example.dash.users.dto;
+
+import com.example.dash.enums.Specialization;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jdk.dynalink.linker.LinkerServices;
+import lombok.Data;
+
+import java.util.List;
+
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class RegistrationRequest {
+
+    @NotBlank(message = "name is required")
+    private String name;
+
+    private Specialization specialization;
+    private String licenseNumber;
+
+    @NotBlank(message = "Email is required")
+    @Email
+    private String email;
+
+    private List<String> roles;
+
+
+    @NotBlank(message = "Password is required")
+    private String password;
+
+}
+

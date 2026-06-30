@@ -7,5 +7,5 @@ import java.util.Optional;
 
 public interface PasswordResetCodeRepository extends JpaRepository<PasswordResetCode, Long> {
 Optional<PasswordResetCode> findByCode(String code);
-void deleteByCode(Long userId);
+void deleteByUserId(Long userId);
 }
