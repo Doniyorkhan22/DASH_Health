@@ -23,7 +23,7 @@ public class CustomAccessDenialHandler implements AccessDeniedHandler {
                        AccessDeniedException accessDeniedException)
             throws IOException, ServletException {
         Response<?> errorResponse=Response.builder()
-                .statusCode(HttpStatus.FORBIDDEN.value())
+                .statusCode(HttpStatus.FORBIDDEN.value()) //403 user not permitted
                 .message(accessDeniedException.getMessage())
                 .build();
 

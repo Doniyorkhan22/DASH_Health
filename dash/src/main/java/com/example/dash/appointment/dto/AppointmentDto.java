@@ -40,7 +40,7 @@ public class AppointmentDto {
 
     private String meetingLink;
 
-    private AppointmentStatus status;
+    private AppointmentStatus appointmentStatus;
 
     private DoctorDto doctor;
     private PatientDto patient;

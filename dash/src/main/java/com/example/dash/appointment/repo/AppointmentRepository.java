@@ -17,7 +17,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
 
     @Query("SELECT a FROM Appointment a " +
             "WHERE a.doctor.id = :doctorId " +
-            "AND a.status = 'SCHEDULED' " + // Only check for scheduled/confirmed appointments
+            "AND a.appointmentStatus = 'SCHEDULED' " + // Only check for scheduled/confirmed appointments
             "AND (" +
             // Case 1: Existing appointment starts during the new slot
             "(a.startTime < :newEndTime AND a.endTime > :newStartTime)" +
