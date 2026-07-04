@@ -17,10 +17,10 @@ import java.util.function.Function;
 @Service
 public class JwtService {
 
-    @Value("jwt.secret.string")
+    @Value("${jwt.secret.string}")
     private String JWT_SECRET;
 
-    @Value("jwt.expiration.time")
+    @Value("${jwt.expiration.time}")
     private long EXPIRATION_TIME;
 
     private SecretKey key;
@@ -28,7 +28,7 @@ public class JwtService {
     @PostConstruct
     private void init(){
         byte[] keyByte = JWT_SECRET.getBytes(StandardCharsets.UTF_8);
-        this.key=new SecretKeySpec(keyByte,"HmacSHA256");
+        this.key=new SecretKeySpec(keyByte,"H macSHE256");
     }
 
     public String generateToken(String email){
